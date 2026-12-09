@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ff">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <title>Bit by Byte — Bit by Boat</title>
+  <script src="../js/page-memory.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/branding.css?v=3">
+  <link rel="stylesheet" href="../css/boat.css?v=12">
+</head>
+<body class="boat-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Bit by Byte home"><span class="brand-mark bb-mark" aria-hidden="true">B</span><span class="brand-name">Bit by Byte <small>CREATIVE CODING LAB</small></span></a>
+    <div class="project-name"><span class="live-dot"></span><span>Bit by Boat</span></div>
+    <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span><span class="toggle-track" aria-hidden="true"><i></i></span></button></div>
+  </header>
+  <main class="app-shell boat-shell">
+    <nav class="page-switch" aria-label="Choose an activity"><a class="page-tab" href="index.html"><span>▦</span> Bit by Byte</a><a class="page-tab" href="robot.html"><span>🤖</span> Bit by RoByte</a><a class="page-tab active" href="boat.html" aria-current="page"><span>⛵</span> Bit by Boat</a></nav>
+    <section class="welcome-row"><div><div class="eyebrow"><span class="sparkle">✳</span> BIT BY BOAT · REMOTE CONTROL</div><h1>Remote controlled <span>boat.</span></h1><p>The complete Arduino sketch for the boat remote control project.</p></div><div class="boat-badge"><span>⛵</span><div><strong>Bit by Boat</strong><small>REMOTE CONTROLLED</small></div></div></section>
+    <section class="boat-game-layout" aria-label="Boat driving game and code">
+      <section class="panel boat-game-panel" aria-labelledby="boatGameTitle">
+        <div class="boat-game-heading"><div><span class="heading-kicker">BOAT DRIVING GAME</span><h2 id="boatGameTitle">Collect the buoys</h2><p>Choose a direction. Your boat keeps moving until you choose another.</p></div><button class="boat-reset" id="boatReset" type="button">Reset game</button></div>
+        <div class="boat-game-stage simulation-stage"><canvas id="boatGameCanvas" aria-label="Boat game lake with collectible buoys"></canvas><div class="simulation-zoom boat-score" id="boatScore">Buoys · 0 / 5</div><div class="simulation-zoom boat-timer" id="boatTimer">Time · 00:00.0</div><div class="simulation-compass" aria-hidden="true">N <span>↑</span></div><div class="boat-victory" id="boatVictory" role="status" aria-live="polite" hidden><span>✦</span><strong>All buoys collected!</strong><small id="boatFinalTime">Your time: 00:00.0</small></div></div>
+        <div class="boat-timer-footer" aria-label="Elapsed game time"><span>Elapsed time</span><strong id="boatTimerFooter">00:00.0</strong></div>
+        <div class="boat-game-bottom"><div class="boat-game-status simulation-status" id="boatGameStatus" role="status" aria-live="polite">Choose a direction to start driving.</div><div class="boat-controller" role="group" aria-label="Boat direction controller">
+          <button class="boat-control up" data-command="forward" type="button" aria-label="Drive forward" aria-pressed="false">↑<small>Forward</small></button>
+          <button class="boat-control left" data-command="left" type="button" aria-label="Turn left" aria-pressed="false">←<small>Left</small></button>
+          <button class="boat-control right" data-command="right" type="button" aria-label="Turn right" aria-pressed="false">→<small>Right</small></button>
+          <button class="boat-control down" data-command="backward" type="button" aria-label="Drive backward" aria-pressed="false">↓<small>Backward</small></button>
+        </div></div>
+        <p class="boat-game-hint">Keyboard: arrow keys or W, A, S, D. Tap another direction to change course.</p>
+      </section>
+      <section class="panel boat-sketch-panel" aria-labelledby="boatSketchTitle">
+        <div class="boat-sketch-heading"><div><span class="heading-kicker">ARDUINO SKETCH</span><h2 id="boatSketchTitle">Boat remote control code</h2></div><button class="boat-download" id="boatCopy" type="button">Copy code</button></div>
+        <section class="pin-setup-block boat-pin-setup" aria-label="Boat motor pin setup"><div class="pin-setup-heading"><span class="pin-setup-icon">⌖</span><div><strong>Set motor pins</strong><small>Choose the Arduino pins wired to SIG 1–SIG 4</small></div><span class="setup-tag">SETUP</span></div><div class="pin-select-grid"><label>SIG 1<select id="boatPinSig1" aria-label="Pin for SIG 1"></select></label><label>SIG 2<select id="boatPinSig2" aria-label="Pin for SIG 2"></select></label><label>SIG 3<select id="boatPinSig3" aria-label="Pin for SIG 3"></select></label><label>SIG 4<select id="boatPinSig4" aria-label="Pin for SIG 4"></select></label></div><p class="boat-pin-status" id="boatPinStatus">Choose four different pins. Your selections update the sketch below.</p></section>
+        <pre class="boat-sketch" id="boatSketch" aria-label="Boat remote control starter code">Loading boat code…</pre>
+        <p class="boat-sketch-status" id="boatSketchStatus" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+    <footer class="page-footer"><span>MADE FOR CURIOUS MINDS <span>✳</span></span><span><a href="robot.html">Bit by RoByte</a> · <a href="index.html">Bit by Byte</a></span></footer>
+  </main>
+  <script>
+    (() => {
+      const toggle = document.getElementById('themeToggle');
+      function setTheme(dark) {
+        document.body.classList.toggle('dark-mode', dark);
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.querySelector('.theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+        toggle.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#171827' : '#f3f3ff';
+      }
+      let dark = false;
+      try { dark = localStorage.getItem('bit-by-bit-theme') === 'dark'; } catch (_) {}
+      setTheme(dark);
+      toggle.onclick = () => {
+        const next = !document.body.classList.contains('dark-mode');
+        setTheme(next);
+        try { localStorage.setItem('bit-by-bit-theme', next ? 'dark' : 'light'); } catch (_) {}
+      };
+    })();
+  </script>
+  <script src="../js/boat-page.js?v=3"></script>
+  <script src="../js/boat-game.js?v=2"></script>
+</body>
+</html>

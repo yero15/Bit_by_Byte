@@ -1,0 +1,12 @@
+{
+  "starter": "Starter Code.txt",
+  "insertMarker": "// COMMAND_BLOCKS_HERE",
+  "commands": [
+    "Drive Forward.txt",
+    "Drive Backward.txt",
+    "Turn Left.txt",
+    "Turn Right.txt",
+    "Stop Robot.txt",
+    "Wait.txt"
+  ]
+}

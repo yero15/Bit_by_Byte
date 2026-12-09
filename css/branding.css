@@ -1,0 +1,10 @@
+.brand-mark.bb-mark {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0 !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, #1f9d7a, #126c68) !important;
+  font: 700 31px/1 var(--display);
+  letter-spacing: -1.5px !important;
+}

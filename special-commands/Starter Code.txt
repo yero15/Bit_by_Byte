@@ -1,0 +1,87 @@
+int sig1 = 10;
+int sig2 = 9;
+int sig3 = 8;
+int sig4 = 7;
+
+void setup() {
+pinMode(sig1, OUTPUT);
+pinMode(sig2, OUTPUT);
+pinMode(sig3, OUTPUT);
+pinMode(sig4, OUTPUT);
+}
+
+void loop() {
+  // COMMAND_BLOCKS_HERE
+}
+
+void forward(unsigned long durationMs){
+  unsigned long startedAt = millis();
+  while (millis() - startedAt < durationMs) {
+    LMF();
+    RMF();
+  }
+  off();
+}
+
+
+
+
+void backward(unsigned long durationMs){
+  unsigned long startedAt = millis();
+  while (millis() - startedAt < durationMs) {
+    LMB();
+    RMB();
+  }
+  off();
+}
+
+
+void TRL(){
+RMF();
+LMB();
+delay(1000);
+off();
+}
+
+
+void TRR(){
+LMF();
+RMB();
+delay(1000);
+off();
+}
+
+
+void LMB(){
+digitalWrite(sig3,HIGH);
+digitalWrite(sig4,LOW);
+}
+
+void LMF(){
+digitalWrite(sig3,LOW);
+digitalWrite(sig4,HIGH);
+}
+
+
+
+
+void RMF(){
+digitalWrite(sig1,HIGH);
+digitalWrite(sig2,LOW);
+}
+
+
+
+
+void RMB(){
+digitalWrite(sig1,LOW);
+digitalWrite(sig2,HIGH);
+}
+
+
+void off(){
+digitalWrite(sig1,LOW);
+digitalWrite(sig2,LOW);
+digitalWrite(sig3,LOW);
+digitalWrite(sig4,LOW);
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ff">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <title>Bit by Byte — Bit by RoByte</title>
+  <script src="../js/page-memory.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/branding.css?v=3">
+  <link rel="stylesheet" href="../css/robot.css?v=5">
+  <link rel="stylesheet" href="../css/simulation.css?v=3">
+</head>
+<body class="robot-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Bit by Byte home"><span class="brand-mark bb-mark" aria-hidden="true">B</span><span class="brand-name">Bit by Byte <small>CREATIVE CODING LAB</small></span></a>
+    <div class="project-name"><span class="live-dot"></span><span>Bit by RoByte</span></div>
+    <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span><span class="toggle-track" aria-hidden="true"><i></i></span></button><button class="help-button" id="helpButton"><span class="help-icon">?</span> How it works</button><button class="share-button" id="copyButton"><span>↗</span> Copy code</button></div>
+  </header>
+  <main class="app-shell robot-shell">
+    <nav class="page-switch" aria-label="Choose an activity"><a class="page-tab" href="index.html"><span>▦</span> Bit by Byte</a><a class="page-tab active" href="robot.html" aria-current="page"><span>🤖</span> Bit by RoByte</a><a class="page-tab" href="boat.html"><span>⛵</span> Bit by Boat</a></nav>
+    <section class="welcome-row"><div><div class="eyebrow"><span class="sparkle">✳</span> BIT BY ROBYTE · ROBOT LAB</div><h1>Give your robot <span>instructions.</span></h1><p>Build a movement plan with special commands, then see the Arduino code.</p></div><div class="robot-badge"><span>🤖</span><div><strong>Bit by RoByte</strong><small>SPECIAL COMMANDS</small></div></div></section>
+    <div class="robot-note"><span>✦</span><span><strong>Commands come from text files.</strong> Set the four distinct signal pins (0–10) in the setup block; those choices update <code>sig1</code>–<code>sig4</code> in the sketch. <a href="../special-commands/README.txt" target="_blank" rel="noopener">How to add commands</a> · <a href="../special-commands/Starter%20Code.txt" target="_blank" rel="noopener">View starter code</a></span></div>
+    <section class="robot-workbench">
+      <aside class="panel robot-toolbox"><div class="panel-heading"><div><span class="heading-kicker">ROBOT COMMANDS</span><h2>Command deck</h2></div><span class="block-count" id="robotBlockCount">7</span></div><label class="search-wrap"><span>⌕</span><input id="robotSearch" type="search" placeholder="Find a command..." aria-label="Find a robot command"></label><div class="blocks-heading"><span id="robotCategoryName">Text file commands</span><span>TAP TO ADD</span></div><div class="robot-library" id="robotLibrary"></div><div class="tip-card"><span class="tip-icon">✦</span><div><strong>RoByte tip</strong><p>Small moves are a great way to test your robot. Add a stop between moves.</p></div></div></aside>
+      <section class="panel robot-workspace"><div class="workspace-header"><div><span class="heading-kicker">YOUR ROBYTE'S PLAN</span><h2>Command blocks <span id="robotWorkspaceCount">0</span></h2></div><div class="workspace-actions"><button class="text-button" id="robotUndo">↶ <span>Undo</span></button><button class="text-button" id="robotClear">⌫ <span>Clear</span></button></div></div><div class="robot-canvas" id="robotCanvas"><section class="pin-setup-block" aria-label="Robot signal pin setup"><div class="pin-setup-heading"><span class="pin-setup-icon">⌖</span><div><strong>Set signal pins</strong><small>Choose the exact Arduino Uno pins for your robot</small></div><span class="setup-tag">SETUP</span></div><div class="pin-select-grid"><label>SIG 1<select id="pinSig1" aria-label="Pin for SIG 1"></select></label><label>SIG 2<select id="pinSig2" aria-label="Pin for SIG 2"></select></label><label>SIG 3<select id="pinSig3" aria-label="Pin for SIG 3"></select></label><label>SIG 4<select id="pinSig4" aria-label="Pin for SIG 4"></select></label></div></section><div class="robot-empty" id="robotEmpty"><span>🤖</span><strong>Where should your robot go?</strong><p>Add movement commands from the deck to make a plan.</p><button class="starter-button" id="robotStarter">＋ &nbsp; Try a robot dance</button></div><div class="robot-stack" id="robotStack"></div></div><div class="workspace-footer"><span>Pin setup is included in your starter code. Commands run below it.</span><span class="saved-label"><span class="save-dot"></span> Saved in this browser</span></div></section>
+      <section class="panel robot-code-panel"><div class="code-header"><div><span class="heading-kicker">READY FOR ARDUINO</span><h2>RoByte code</h2></div><span class="language-tag"><span></span> C++</span></div><div class="code-explainer"><span class="code-spark">✳</span><span>Your robot blocks become <strong>C++ commands</strong>.</span></div><div class="code-window"><div class="code-window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>robyte-sketch.ino</span></div><pre class="code-content" id="robotCode" aria-label="Generated robot Arduino code"></pre></div><button class="copy-code-button" id="robotCopy">▣ &nbsp; Copy robot code</button><div class="code-footnote"><span class="bulb">♧</span><span>Your robot's actual command library may need different setup or function names.</span></div></section>
+    </section>
+    <section class="simulation-panel panel" aria-labelledby="simulationTitle">
+      <div class="simulation-heading"><div><span class="heading-kicker">SEE YOUR PLAN IN MOTION</span><h2 id="simulationTitle">Robot simulation</h2><p>Play the movement blocks in a top-down view.</p></div><div class="simulation-actions"><button class="starter-button" id="simulationReset" type="button">Reset</button><button class="share-button" id="simulationPlay" type="button">▶ &nbsp; Simulate plan</button></div></div>
+      <div class="simulation-stage"><canvas id="simulationCanvas" aria-label="Top-down robot movement simulation"></canvas><div class="simulation-zoom" id="simulationZoom">Camera · 100%</div><div class="simulation-compass" aria-hidden="true">N <span>↑</span></div></div>
+      <div class="simulation-status" id="simulationStatus" role="status" aria-live="polite">Add movement blocks, then simulate your plan.</div>
+    </section>
+    <footer class="page-footer"><span>MADE FOR CURIOUS MINDS <span>✳</span></span><span><a href="index.html">Bit by Byte</a> · <a href="boat.html">Bit by Boat →</a></span></footer>
+  </main>
+  <div class="toast" id="robotToast" role="status" aria-live="polite"></div>
+  <dialog id="helpDialog" class="help-dialog"><button class="dialog-close" id="closeHelp" aria-label="Close">×</button><div class="eyebrow">ROBOT COMMAND STUDIO</div><h2>How to build a robot program</h2><ol><li><b>Choose the signal pins.</b> In the setup block, select four different pin numbers from 0–10 for SIG 1–SIG 4.</li><li><b>Pick a command.</b> Tap a command in the deck or drag it into your plan.</li><li><b>Set movement time.</b> Forward and backward blocks have a duration field in milliseconds; the value is written into the generated function call.</li><li><b>Arrange the steps.</b> Drag blocks to change the order. Your robot runs them from top to bottom.</li><li><b>Check the sketch.</b> The selected pins update the starter code; command text is added below.</li><li><b>Copy and upload.</b> Copy the C++ into Arduino IDE, then upload it to your robot.</li></ol><p class="dialog-note">Each command block comes from its own text file in <code>special-commands</code>.</p><button class="share-button" id="gotItButton">Let's build <span>→</span></button></dialog>
+  <script src="../js/robot.js?v=4"></script>
+  <script src="../js/simulation.js?v=5"></script>
+</body>
+</html>

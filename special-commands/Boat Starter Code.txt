@@ -1,0 +1,110 @@
+#include <IRremote.hpp>
+
+// MOTOR PINS
+int sig1 = 7;
+int sig2 = 8;
+int sig3 = 9;
+int sig4 = 10;
+
+// IR RECEIVER PIN
+#define IR_RECEIVE_PIN D6
+
+// REMOTE BUTTON CODES
+const int forwardButton  = 0x18;
+const int backwardButton = 0x52;
+const int leftButton     = 0x08;
+const int rightButton    = 0x5A;
+
+const int NO_COMMAND = 0;
+int currentCommand = NO_COMMAND;
+
+
+void setup() {
+  pinMode(sig1, OUTPUT);
+  pinMode(sig2, OUTPUT);
+  pinMode(sig3, OUTPUT);
+  pinMode(sig4, OUTPUT);
+
+  off();
+
+  Serial.begin(300);
+  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK);
+
+  Serial.println("Robot Remote Ready!");
+}
+
+
+void loop() {
+  // Blocks here, listening nonstop, until the signal value changes
+  int newCommand = waitForChange(currentCommand);
+
+  currentCommand = newCommand;
+  applyCommand(currentCommand);
+}
+
+
+// Keeps checking the sensor and only returns when the signal differs from 'oldValue'
+int waitForChange(int oldValue) {
+  int signalValue = oldValue;              // local variable tracking the live signal
+
+  while (signalValue == oldValue) {
+
+    if (IrReceiver.decode()) {
+      int command = IrReceiver.decodedIRData.command;
+      bool repeatSignal =
+        (IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT);
+
+      IrReceiver.resume();                 // re-arm immediately
+
+      if (!repeatSignal &&
+          (command == forwardButton  ||
+           command == backwardButton ||
+           command == leftButton     ||
+           command == rightButton)) {
+        signalValue = command;             // value changed -> loop condition fails -> exit
+      }
+    }
+  }
+
+  return signalValue;
+}
+
+
+void applyCommand(int command) {
+  switch (command) {
+    case forwardButton:  forward();  break;
+    case backwardButton: backward(); break;
+    case leftButton:     TRL();      break;
+    case rightButton:    TRR();      break;
+    default:             off();      break;
+  }
+
+  if (Serial.availableForWrite() >= 12) {
+    switch (command) {
+      case forwardButton:  Serial.println("FORWARD");  break;
+      case backwardButton: Serial.println("BACKWARD"); break;
+      case leftButton:     Serial.println("LEFT");     break;
+      case rightButton:    Serial.println("RIGHT");    break;
+      default: break;
+    }
+  }
+}
+
+
+// MOVEMENT FUNCTIONS
+void forward()  { LMF(); RMF(); }
+void backward() { LMB(); RMB(); }
+void TRL()      { RMF(); LMB(); }
+void TRR()      { LMF(); RMB(); }
+
+void LMB() { digitalWrite(sig3, HIGH); digitalWrite(sig4, LOW);  }
+void LMF() { digitalWrite(sig3, LOW);  digitalWrite(sig4, HIGH); }
+void RMF() { digitalWrite(sig1, HIGH); digitalWrite(sig2, LOW);  }
+void RMB() { digitalWrite(sig1, LOW);  digitalWrite(sig2, HIGH); }
+
+void off() {
+  digitalWrite(sig1, LOW);
+  digitalWrite(sig2, LOW);
+  digitalWrite(sig3, LOW);
+  digitalWrite(sig4, LOW);
+}

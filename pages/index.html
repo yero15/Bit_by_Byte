@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <title>Bit by Byte — Arduino Block Lab</title>
+  <script src="../js/page-memory.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/branding.css?v=3">
+  <link rel="stylesheet" href="../css/bit.css?v=1">
+</head>
+<body class="bit-page">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Bit by Byte home"><span class="brand-mark bb-mark" aria-hidden="true">B</span><span class="brand-name">Bit by Byte <small>CREATIVE CODING LAB</small></span></a>
+    <div class="project-name"><span class="live-dot"></span><span id="projectTitle">My Arduino project</span><button id="renameButton" class="icon-button" aria-label="Rename project" title="Rename project">✎</button></div>
+    <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span><span class="toggle-track" aria-hidden="true"><i></i></span></button><button class="help-button" id="helpButton"><span class="help-icon">?</span> How it works</button><button class="share-button" id="copyButton"><span>↗</span> Copy code</button></div>
+  </header>
+
+  <main class="app-shell">
+    <nav class="page-switch" aria-label="Choose a project"><a class="page-tab active" href="index.html" aria-current="page"><span>▦</span> Bit by Byte</a><a class="page-tab" href="robot.html"><span>🤖</span> Bit by RoByte</a><a class="page-tab" href="boat.html"><span>⛵</span> Bit by Boat</a></nav>
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="sparkle">✳</span> YOUR FIRST STEPS IN CODING</div><h1>Make something <span>happen.</span></h1><p>Snap blocks together, then turn your creation into real Arduino code.</p></div>
+    </section>
+
+    <section class="workbench" aria-label="Arduino block editor">
+      <aside class="toolbox panel">
+        <div class="panel-heading"><div><span class="heading-kicker">BLOCKS</span><h2>Toolbox</h2></div><span class="block-count" id="blockCount">8</span></div>
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Find a block..." aria-label="Find a block"></label>
+        <nav class="category-list" id="categoryList" aria-label="Block categories"></nav>
+        <div class="blocks-heading"><span id="activeCategoryName">All blocks</span><span>DRAG OR TAP</span></div>
+        <div class="block-library" id="blockLibrary"></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong>Little tip</strong><p>Tap a block to add it. Drag blocks in your workspace to change their order.</p></div></div>
+      </aside>
+
+      <section class="workspace panel">
+        <div class="workspace-header"><div><span class="heading-kicker">BUILD YOUR PROGRAM</span><h2>Code blocks <span id="workspaceCount">0</span></h2></div><div class="workspace-actions"><button class="text-button" id="undoButton" title="Remove the last block">↶ <span>Undo</span></button><button class="text-button" id="clearButton">⌫ <span>Clear all</span></button></div></div>
+        <div class="workspace-canvas" id="workspaceCanvas" aria-label="Your program blocks">
+          <div class="program-rail"><span class="rail-dot"></span><span class="rail-line"></span></div>
+          <div class="workspace-empty" id="emptyState"><div class="empty-art"><span class="empty-sun">✳</span><span class="empty-line one"></span><span class="empty-line two"></span><span class="empty-cursor">＋</span></div><strong>Your program starts here</strong><p>Add a block from the toolbox<br>to get your idea moving.</p><button id="starterButton" class="starter-button">＋ &nbsp; Try a starter program</button></div>
+          <div class="program-stack" id="programStack"></div>
+        </div>
+        <div class="workspace-footer"><span><span class="keyboard-icon">⌘</span> <span id="workspaceHint">Your blocks run from top to bottom.</span></span><span class="saved-label"><span class="save-dot"></span> Saved in this browser</span></div>
+      </section>
+
+      <section class="code-panel panel">
+        <div class="code-header"><div><span class="heading-kicker">THE REAL DEAL</span><h2>Your Arduino code</h2></div><span class="language-tag"><span></span> C++</span></div>
+        <div class="code-explainer"><span class="code-spark">✳</span><span>Your blocks become <strong>real code</strong> as you build.</span></div>
+        <div class="code-window"><div class="code-window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>sketch.ino</span><button id="expandCodeButton" title="Expand code preview" aria-label="Expand code preview">⤢</button></div><pre class="code-content" id="codeOutput" aria-label="Generated Arduino C++ code" tabindex="0"></pre></div>
+        <button class="copy-code-button" id="copyCodeButton"><span>▣</span> Copy code <span class="copy-shortcut">CTRL C</span></button>
+        <div class="code-footnote"><span class="bulb">♧</span><span>Ready to go? Paste this into the <strong>Arduino IDE</strong> and upload it to your board.</span></div>
+      </section>
+    </section>
+    <footer class="page-footer"><span>MADE FOR CURIOUS MINDS <span>✳</span></span><span>Small blocks. Big ideas.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="helpDialog" class="help-dialog"><button class="dialog-close" id="closeHelp" aria-label="Close">×</button><div class="eyebrow">A QUICK START</div><h2>How to make your first program</h2><ol><li><b>Pick a block.</b> Choose a category, then tap or drag a block into your workspace.</li><li><b>Make it yours.</b> Change the pin numbers and values in the little fields.</li><li><b>See what you made.</b> Your Arduino C++ appears on the right as you build.</li><li><b>Bring it to life.</b> Copy the code into Arduino IDE, choose your board, and upload!</li></ol><p class="dialog-note">Tip: Arduino runs <code>setup()</code> once, then repeats <code>loop()</code> forever.</p><button class="share-button" id="gotItButton">Let's build <span>→</span></button></dialog>
+  <dialog id="codeDialog" class="code-dialog"><button class="dialog-close" id="closeCode" aria-label="Close">×</button><div class="eyebrow">YOUR SKETCH</div><h2>Copy your Arduino code</h2><pre id="expandedCodeOutput" class="expanded-code"></pre><button id="dialogCopyButton" class="share-button">▣ &nbsp; Copy code</button></dialog>
+  <script src="../js/app.js"></script>
+</body>
+</html>
